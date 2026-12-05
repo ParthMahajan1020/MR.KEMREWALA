@@ -1,6 +1,7 @@
 import { Component, Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import StudioLighting from "./StudioLighting";
+import StudioEnvironment from "./StudioEnvironment";
 import SakuraPetals from "./SakuraPetals";
 import DSLRModel from "./DSLRModel";
 import { useExperience } from "../context/experienceStore";
@@ -94,6 +95,7 @@ export default function CameraStage() {
         >
           <Suspense fallback={null}>
             <StudioLighting />
+            <StudioEnvironment isMobile={isMobile} />
             <SakuraPetals count={isMobile ? 28 : 54} />
             <DSLRModel />
           </Suspense>

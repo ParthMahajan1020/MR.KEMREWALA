@@ -1,153 +1,172 @@
-import { useEffect, useRef, useState } from 'react'
-import "./Contact.css"
-import "./contact.js"
-
-import contactBG from "./contact.png"
-
-
+import { useState } from "react";
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaXTwitter,
+} from "react-icons/fa6";
+import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
+import { api } from "../../api";
+import { useExperience } from "../../context/experienceStore";
+import MagneticButton from "../ui/MagneticButton";
+import "./Contact.css";
 
 const Contact = () => {
-    const sectionRef = useRef(null)
-    const contentRef = useRef(null)
-    const formRef = useRef(null)
+  const { triggerFlash } = useExperience();
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState({ type: "", text: "" });
 
-    useEffect(() => {
-        if (window.conatct) {
-            window.contact(sectionRef, contentRef, formRef)
-        }
-    }, [])
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
-    const [formData, setFormData] = useState({
-        name: "",
-        phone: "",
-        email: "",
-        message: ""
-    });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setFeedback({ type: "", text: "" });
 
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
-    };
+    try {
+      const data = await api("/contact", {
+        method: "POST",
+        body: JSON.stringify(formData),
+      });
+      triggerFlash();
+      setFeedback({
+        type: "success",
+        text: data.message || "Message sent successfully.",
+      });
+      setFormData({ name: "", phone: "", email: "", message: "" });
+    } catch (error) {
+      setFeedback({ type: "error", text: error.message });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+  return (
+    <section id="contact" className="scene-contact">
+      <div className="contact-layout">
+        <div className="contact-info-col">
+          <span className="eyebrow-mono">08 // FLASH TRANSITION — CONTACT</span>
+          <h2>
+            Let&apos;s Create Something{" "}
+            <em className="editorial-serif">Unforgettable.</em>
+          </h2>
+          <p className="contact-lead">
+            Every great photograph starts with a simple conversation. Tell me
+            your vision, and together we&apos;ll turn it into timeless memories.
+          </p>
 
-        try {
-            const response = await fetch("http://localhost:5000/api/contact", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(formData),
-            });
+          <div className="contact-direct-list">
+            <a href="mailto:himrkemrewala@gmail.com" className="contact-direct-item">
+              <MdEmail />
+              <span>himrkemrewala@gmail.com</span>
+            </a>
+            <a href="tel:+918888908686" className="contact-direct-item">
+              <MdPhone />
+              <span>+91 8888908686</span>
+            </a>
+            <div className="contact-direct-item">
+              <MdLocationOn />
+              <span>Pune, Maharashtra</span>
+            </div>
+          </div>
 
-            const data = await response.json();
+          <div className="contact-socials-row">
+            <a
+              href="https://instagram.com/mr.kemrewala"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <FaInstagram />
+            </a>
+            <a
+              href="https://facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <FaFacebookF />
+            </a>
+            <a
+              href="https://x.com/@Parth_Maha1020"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+            >
+              <FaXTwitter />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/parth-mahajan1020/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedinIn />
+            </a>
+          </div>
+        </div>
 
-            if (response.ok) {
-                alert(data.message);
+        <div className="contact-form-panel glass-panel">
+          <span className="eyebrow-mono">DIRECT INQUIRY</span>
+          <h3>Send a Message</h3>
+          <form onSubmit={handleSubmit} className="contact-form">
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+            <input
+              type="tel"
+              name="phone"
+              placeholder="10-Digit Phone Number"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+            <textarea
+              rows="4"
+              name="message"
+              placeholder="Tell me about your shoot..."
+              value={formData.message}
+              onChange={handleChange}
+              required
+            />
 
-                setFormData({
-                    name: "",
-                    phone: "",
-                    email: "",
-                    message: "",
-                });
-            } else {
-                alert(data.message);
-            };
+            <MagneticButton
+              type="submit"
+              className="btn-primary-gold"
+              disabled={submitting}
+            >
+              {submitting ? "Sending..." : "Send Message →"}
+            </MagneticButton>
 
-        } catch (error) {
-            console.error(error);
-            alert("Something went wrong!");
-        }
-    };
+            {feedback.text && (
+              <p className={`form-feedback ${feedback.type}`}>{feedback.text}</p>
+            )}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+};
 
-    return (
-        <section
-            id='contact'
-            className='contact'
-            ref={sectionRef}
-            style={{
-                backgroundImage: `url(${contactBG})`
-            }}
-        >
-            <div className="contact-overlay">
-                <div className="contact-content" ref={contentRef}>
-                    <span className="contact-tag">BOOK A SHOOT</span>
-
-                    <h2>
-                        LET'S CREATE
-                        <br />
-                        SOMETHING
-                        <br />
-                        UNFORGETTABLE.
-                    </h2>
-
-                    <p>
-                        Every great photographer starts with a simple conversation.
-                        Tell me your vision, and together we'll turn it into timeless
-                        memories.
-                    </p>
-                </div>
-
-                <div className="contact-card" ref={formRef}>
-                    <h3>BOOK YOUR SESSION</h3>
-
-                    <form onSubmit={handleSubmit}>
-                        <div className="input-group">
-                            <input
-                                type="text"
-                                name="name"
-                                placeholder="Your Name"
-                                value={formData.name}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-
-                        <div className="input-group">
-                            <input
-                                type="tel"
-                                name="phone"
-                                placeholder="Phone Number"
-                                value={formData.phone}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-
-                        <div className="input-group">
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="Email Address"
-                                value={formData.email}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-
-                        <div className="input-group">
-                            <textarea
-                                rows="5"
-                                name="message"
-                                placeholder="Tell me about your shoot..."
-                                value={formData.message}
-                                onChange={handleChange}
-                                required
-                            />
-                        </div>
-
-                        <button type='submit' className='contact-btn'>
-                            Book Now
-                        </button>
-                    </form>
-                </div>
-            </div >
-        </section >
-    )
-}
-
-export default Contact
+export default Contact;

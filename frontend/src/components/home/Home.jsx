@@ -1,73 +1,80 @@
-import Navbar from "../navbar/Navbar.jsx"
-import './Home.css'
-import DriftWall from './DriftWall';
-import { portfolioData } from "../portfolio/portfolioData";
+import { motion } from "framer-motion";
+import MagneticButton from "../ui/MagneticButton";
+import "./Home.css";
 
-const Home = ({ portfolioRef }) => {
-
+const Home = () => {
   const scrollToPortfolio = () => {
-    portfolioRef.current?.scrollIntoView({
-      behavior: "smooth"
-    });
+    document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const items = portfolioData.flatMap((category) =>
-    category.images.map((image, index) => ({
-      image,
-      title: `${category.title} photograph ${index + 1}`,
-    }))
-  );
+  const scrollToBooking = () => {
+    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <>
-      <div
-        className="hero reveal-hero">
+    <section id="intro" className="scene-intro">
+      <div className="intro-layout">
+        <motion.div
+          className="intro-copy-col"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="eyebrow-mono intro-kicker">
+            01 // INDIA <span>—</span> VISUAL STORYTELLER
+          </p>
 
-        <Navbar />
+          <h1 className="intro-headline">
+            MR.<span>KEMREWALA</span>
+          </h1>
 
-        {/* DriftWall Background */}
-        <div className="driftwall-container">
-          <DriftWall
-            items={items}
-            columns={7}
-            tileWidth={220}
-            tileHeight={148}
-            gap={16}
-            tilt={12}
-            turn={-10}
-            perspective={1200}
-            depth={100}
-            speed={30}
-            direction="up"
-            variance={0.28}
-            parallax={0.4}
-            lift={48}
-            fade={0.58}
-            dim={0.5}
-            overlayColor="#070707"
-            radius={8}
-            roll={0}
-            pauseOnHover={false}
-            grayscale={false}
-          />
-        </div>
+          <p className="intro-lead">
+            Photographs for the <em className="editorial-serif">wildly in love</em>,
+            the deeply human, and the beautifully undone.
+          </p>
 
+          <p className="intro-subcopy">
+            Capturing timeless moments with creativity, emotion, and a modern
+            visual style. Every frame tells a unique story.
+          </p>
 
-        <div className="overlay"></div>
+          <div className="intro-cta-row">
+            <MagneticButton
+              className="btn-primary-gold"
+              onClick={scrollToPortfolio}
+              triggerCameraShutter
+              data-cursor="view"
+            >
+              Explore Portfolio <span>↘</span>
+            </MagneticButton>
 
-        <div className="hero-content">
-          <p className="hero-kicker">INDIA <span>—</span> VISUAL STORYTELLER</p>
-          <h1><span>MR.</span>KEMREWALA</h1>
-          <p className="hero-copy">Photographs for the wildly in love,<br />the deeply human, and the beautifully undone.</p>
+            <MagneticButton
+              className="btn-ghost-ring"
+              onClick={scrollToBooking}
+              triggerCameraShutter
+            >
+              Book a Shoot
+            </MagneticButton>
+          </div>
 
-          <button onClick={scrollToPortfolio}>Explore the work <span>↘</span></button>
-        </div>
+          <div className="intro-exif-bar">
+            <span>FULL-FRAME 35MM</span>
+            <span>24-70MM F/2.8</span>
+            <span>PUNE, INDIA</span>
+          </div>
+        </motion.div>
 
-        {/* <div className="hero-meta"><span>SCROLL TO DISCOVER</span><i /></div> */}
-
+        {/* Right column intentionally leaves breathing room for the 3D DSLR Camera */}
+        <div className="intro-camera-space" aria-hidden="true" />
       </div>
-    </>
-  )
-}
 
-export default Home
+      <div className="scroll-cue">
+        <span className="eyebrow-mono">SCROLL TO DIRECT THE CAMERA</span>
+        <i className="scroll-line" />
+      </div>
+    </section>
+  );
+};
+
+export default Home;

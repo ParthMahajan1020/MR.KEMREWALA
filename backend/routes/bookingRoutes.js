@@ -1,7 +1,8 @@
 const express = require("express");
 const { authenticate, requireAdmin } = require("../middleware/auth");
-const { createBooking, listBookings, updateBooking } = require("../controllers/bookingController");
+const { createBooking, createPublicBooking, listBookings, updateBooking } = require("../controllers/bookingController");
 const router = express.Router();
+router.post("/public", createPublicBooking);
 router.use(authenticate);
 router.post("/", createBooking);
 router.get("/", listBookings);

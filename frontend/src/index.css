@@ -1,52 +1,167 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
-    --ink: #0a0a0a;
-    --paper: #f4f0e8;
-    --muted: #aaa;
-    --line: rgba(244, 240, 232, .18);
-    --acid: #d4af37;
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --serif: 'Space Grotesk', sans-serif;
-    --sans: 'Manrope', sans-serif;
-    --mono: 'DM Mono', monospace;
+  /* Luxury Cream Editorial Palette */
+  --cream-primary: #F5F0E7;
+  --cream-secondary: #EDE5D8;
+  --surface: #FFFDF8;
+  --surface-translucent: rgba(255, 253, 248, 0.78);
+  --surface-glass: rgba(245, 240, 231, 0.72);
+
+  --ink: #29251F;
+  --ink-secondary: #746B60;
+  --ink-muted: #93897C;
+
+  --accent: #A77B55;
+  --accent-deep: #855F3E;
+  --accent-secondary: #C9A77D;
+  --accent-soft: rgba(167, 123, 85, 0.14);
+
+  --border: #DED5C8;
+  --border-strong: #C9BCAE;
+
+  --crimson: #B84238;
+  --emerald: #3E7B5A;
+
+  --shadow-soft: 0 18px 45px rgba(41, 37, 31, 0.08);
+  --shadow-card: 0 24px 60px rgba(41, 37, 31, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* Refined Editorial Typography */
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --editorial: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'DM Mono', monospace;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Consistent Section Rhythm */
+  --section-pad-y: clamp(64px, 7.5vh, 96px);
+  --section-pad-x: clamp(20px, 5vw, 72px);
 }
 
-html { scroll-behavior: smooth; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); }
-button, input, textarea { font: inherit; }
+* {
+  box-sizing: border-box;
+}
+
 html,
 body,
 #root {
-    min-width: 0;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--cream-primary);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-html, body { overflow-x: hidden; }
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
 
 img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 123, 85, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Editorial & Technical Typography Utilities */
+.eyebrow-mono {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.editorial-serif {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.glass-panel {
+  background: var(--surface-translucent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 768px) {
-
-    html {
-        font-size: 15px;
-    }
-
+  html {
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 480px) {
-
-    html {
-        font-size: 14px;
-    }
-
-    
-
+  html {
+    font-size: 14px;
+  }
 }
-
-::selection { background: var(--acid); color: var(--ink); }

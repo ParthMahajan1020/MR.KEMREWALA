@@ -1,42 +1,73 @@
-import "./App.css";
-import Hero from './components/home/Home.jsx'
-import Portfolio from "./components/portfolio/Portfolio.jsx"
-import About from './components/about/about.jsx'
-import Services from './components/services/Services.jsx'
-import Contact from './components/contact/Contact.jsx'
-import Footer from './components/footer/Footer.jsx'
-import Intro from "./components/intro/Intro.jsx";
+import { lazy, Suspense, useRef, useState } from "react";
+import { ExperienceProvider } from "./context/ExperienceContext";
+import { useExperience } from "./context/experienceStore";
+import CameraStage from "./three/CameraStage";
+import ScrollChoreography from "./three/ScrollChoreography";
+import CameraOverlays from "./components/ui/CameraOverlays";
+import CustomCursor from "./components/ui/CustomCursor";
+import Navbar from "./components/navbar/Navbar";
+import Home from "./components/home/Home.jsx";
+import About from "./components/about/About.jsx";
+import Services from "./components/services/Services.jsx";
 import Reviews from "./components/reviews/Reviews.jsx";
-import BusinessPortal from "./components/platform/BusinessPortal.jsx";
-import { useRef, useState } from 'react'
+import Contact from "./components/contact/Contact.jsx";
+import Footer from "./components/footer/Footer.jsx";
+import "./App.css";
 
-const App = () => {
+const Portfolio = lazy(() => import("./components/portfolio/Portfolio.jsx"));
+const Packages = lazy(() => import("./components/packages/Packages.jsx"));
+const BusinessPortal = lazy(() => import("./components/platform/BusinessPortal.jsx"));
+
+function CinematicWebsite() {
+  const { introFinished } = useExperience();
   const portfolioRef = useRef(null);
-  const [introFinished, setIntroFinished] = useState(false);
-
-  const handleIntroFinish = () => {
-    setIntroFinished(true);
-  };
+  const [selectedService, setSelectedService] = useState("");
+  const [selectedPackage, setSelectedPackage] = useState(null);
 
   return (
     <>
+      <CustomCursor />
+      <CameraStage />
+      <ScrollChoreography />
+      <CameraOverlays />
 
-      {!introFinished && (
-        <Intro onFinish={handleIntroFinish} />
-      )}
-
-      <div className={`website ${introFinished ? "website-visible" : "website-hidden"}`}>
-      <Hero portfolioRef={portfolioRef} />
-      <Portfolio ref={portfolioRef} />
-      <About />
-      <Services />
-      <Reviews />
-      <BusinessPortal />
-      <Contact />
-      <Footer />
+      <div
+        className={`website ${
+          introFinished ? "website-visible" : "website-hidden"
+        }`}
+      >
+        <Navbar />
+        <main>
+          <Home />
+          <About />
+          <Suspense fallback={null}>
+            <Portfolio ref={portfolioRef} />
+          </Suspense>
+          <Services onSelectService={setSelectedService} />
+          <Suspense fallback={null}>
+            <Packages onSelectPackage={setSelectedPackage} />
+          </Suspense>
+          <Reviews />
+          <Suspense fallback={null}>
+            <BusinessPortal
+              selectedService={selectedService}
+              selectedPackage={selectedPackage}
+            />
+          </Suspense>
+          <Contact />
+        </main>
+        <Footer />
       </div>
     </>
-  )
+  );
 }
 
-export default App
+const App = () => {
+  return (
+    <ExperienceProvider>
+      <CinematicWebsite />
+    </ExperienceProvider>
+  );
+};
+
+export default App;

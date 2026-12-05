@@ -1,0 +1,164 @@
+.camera-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: radial-gradient(circle at 30% 35%, #ffffff, rgba(255, 253, 248, 0.94));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease-out;
+}
+
+.camera-flash-overlay.is-flashing {
+  opacity: 0.78;
+  transition: opacity 0.04s ease-in;
+}
+
+.camera-shutter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9989;
+  pointer-events: none;
+  opacity: 0;
+  background: #29251F;
+  transition: opacity 0.16s ease;
+}
+
+.camera-shutter-overlay.is-snapping {
+  opacity: 0.35;
+}
+
+/* Autofocus Reticle HUD */
+.autofocus-hud {
+  position: fixed;
+  inset: 14% 8%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.af-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(167, 123, 85, 0.65);
+  border-style: solid;
+}
+
+.af-corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.af-corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.af-corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.af-corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.af-tag {
+  position: absolute;
+  top: 8px;
+  left: 34px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-deep);
+}
+
+/* Opening Cinematic HUD */
+.opening-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 40px;
+  background: radial-gradient(circle at center, transparent 35%, rgba(237, 229, 216, 0.72) 100%);
+  pointer-events: none;
+}
+
+.opening-top,
+.opening-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.skip-intro-btn {
+  background: var(--surface-translucent);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.skip-intro-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--surface);
+}
+
+.opening-center {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.opening-kicker {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-secondary);
+}
+
+.exploded-reveal-copy {
+  background: rgba(255, 253, 248, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  border-radius: 22px;
+  padding: 28px 34px;
+}
+
+.exploded-brand-title {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 10px 0 12px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.exploded-brand-title span {
+  color: var(--accent);
+}
+
+.exploded-subtitle {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  color: var(--ink-secondary);
+  margin: 0 0 18px;
+}
+
+.exploded-parts-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-deep);
+}
+
+@media (max-width: 768px) {
+  .opening-hud {
+    padding: 20px;
+  }
+  .exploded-reveal-copy {
+    padding: 20px;
+  }
+}

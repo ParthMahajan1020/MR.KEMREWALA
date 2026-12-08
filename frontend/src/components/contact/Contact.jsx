@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FaInstagram,
   FaFacebookF,
@@ -11,7 +11,7 @@ import { useExperience } from "../../context/experienceStore";
 import MagneticButton from "../ui/MagneticButton";
 import "./Contact.css";
 
-const Contact = () => {
+const Contact = ({ selectedService }) => {
   const { triggerFlash } = useExperience();
   const [formData, setFormData] = useState({
     name: "",
@@ -21,6 +21,19 @@ const Contact = () => {
   });
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState({ type: "", text: "" });
+
+  useEffect(() => {
+    if (!selectedService) return;
+    const timer = window.setTimeout(() => {
+      setFormData((prev) => ({
+        ...prev,
+        message: prev.message
+          ? prev.message
+          : `Hi MR. KEMREWALA, I'm interested in ${selectedService}.`,
+      }));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [selectedService]);
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -53,7 +66,7 @@ const Contact = () => {
     <section id="contact" className="scene-contact">
       <div className="contact-layout">
         <div className="contact-info-col">
-          <span className="eyebrow-mono">08 // FLASH TRANSITION — CONTACT</span>
+          <span className="eyebrow-mono">06 // FLASH TRANSITION — CONTACT</span>
           <h2>
             Let&apos;s Create Something{" "}
             <em className="editorial-serif">Unforgettable.</em>

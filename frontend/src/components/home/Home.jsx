@@ -7,8 +7,8 @@ const Home = () => {
     document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const scrollToBooking = () => {
-    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -51,10 +51,10 @@ const Home = () => {
 
             <MagneticButton
               className="btn-ghost-ring"
-              onClick={scrollToBooking}
+              onClick={scrollToContact}
               triggerCameraShutter
             >
-              Book a Shoot
+              Get in Touch
             </MagneticButton>
           </div>
 

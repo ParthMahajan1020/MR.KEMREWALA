@@ -1,31 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, clearSession, getSavedUser, getToken, saveSession } from "../../api";
-import { services as studioServices } from "../services/services";
-import { useExperience } from "../../context/experienceStore";
 import MagneticButton from "../ui/MagneticButton";
 import "./BusinessPortal.css";
 
-const emptyPublicBooking = {
-  name: "",
-  email: "",
-  phone: "",
-  eventType: "",
-  package: "",
-  packageLabel: "",
-  preferredDate: "",
-  location: "",
-  details: "",
-};
-
-const BusinessPortal = ({ selectedService, selectedPackage }) => {
-  const { triggerShutter } = useExperience();
+const BusinessPortal = ({ open, onClose }) => {
   const [user, setUser] = useState(getSavedUser());
-  const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [adminForm, setAdminForm] = useState({ email: "", password: "" });
-
-  const [bookingForm, setBookingForm] = useState(emptyPublicBooking);
-  const [bookingConfirmed, setBookingConfirmed] = useState(null);
-  const [packages, setPackages] = useState([]);
 
   const [bookings, setBookings] = useState([]);
   const [galleries, setGalleries] = useState([]);
@@ -39,34 +19,6 @@ const BusinessPortal = ({ selectedService, selectedPackage }) => {
     bio: "",
   });
   const [status, setStatus] = useState({ loading: false, message: "", type: "" });
-
-  // Sync pre-selected service or package from Sections 04 & 05
-  useEffect(() => {
-    if (!selectedService) return;
-    const timer = window.setTimeout(() => {
-      setBookingForm((prev) => ({ ...prev, eventType: selectedService }));
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [selectedService]);
-
-  useEffect(() => {
-    if (!selectedPackage) return;
-    const timer = window.setTimeout(() => {
-      setBookingForm((prev) => ({
-        ...prev,
-        package: selectedPackage._id || "",
-        packageLabel: selectedPackage.name || "",
-        eventType: prev.eventType || selectedPackage.name || "",
-      }));
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [selectedPackage]);
-
-  useEffect(() => {
-    api("/catalog/packages")
-      .then((data) => setPackages(data.packages || []))
-      .catch(() => {});
-  }, []);
 
   const syncProfileForm = useCallback((currentUser) => {
     setProfileForm({
@@ -114,32 +66,10 @@ const BusinessPortal = ({ selectedService, selectedPackage }) => {
   }, [user]);
 
   useEffect(() => {
-    if (!user) return;
+    if (!open || !user) return;
     const timer = window.setTimeout(loadWorkspace, 0);
     return () => window.clearTimeout(timer);
-  }, [user, loadWorkspace]);
-
-  const handlePublicBookingSubmit = async (e) => {
-    e.preventDefault();
-    setStatus({ loading: true, message: "", type: "" });
-
-    try {
-      const data = await api("/bookings/public", {
-        method: "POST",
-        body: JSON.stringify(bookingForm),
-      });
-      triggerShutter();
-      setBookingConfirmed(data.booking || bookingForm);
-      setBookingForm(emptyPublicBooking);
-      setStatus({
-        loading: false,
-        message: data.message || "Booking request received.",
-        type: "success",
-      });
-    } catch (error) {
-      setStatus({ loading: false, message: error.message, type: "error" });
-    }
-  };
+  }, [open, user, loadWorkspace]);
 
   const handleAdminLogin = async (e) => {
     e.preventDefault();
@@ -157,7 +87,6 @@ const BusinessPortal = ({ selectedService, selectedPackage }) => {
       saveSession(data);
       setUser(data.user);
       setAdminForm({ email: "", password: "" });
-      setShowAdminLogin(false);
       setStatus({ loading: false, message: "", type: "" });
     } catch (error) {
       setStatus({ loading: false, message: error.message, type: "error" });
@@ -221,48 +150,74 @@ const BusinessPortal = ({ selectedService, selectedPackage }) => {
     setStatus({ loading: false, message: "", type: "" });
   };
 
-  return (
-    <section id="booking" className="scene-booking">
-      <div className="booking-shell">
-        <div className="booking-top-row">
-          <div>
-            <span className="eyebrow-mono">07 // AUTOFOCUS LOCKED — BOOKING</span>
-            <h2>
-              Plan Your <em className="editorial-serif">Session</em>
-            </h2>
-            <p>
-              Select your service, preferred date, and location. No account
-              required—your inquiry goes straight to the studio.
-            </p>
-          </div>
+  if (!open) return null;
 
-          {!user && (
+  return (
+    <div
+      className="admin-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Studio Admin Portal"
+    >
+      <div className="admin-modal-shell glass-panel">
+        <div className="admin-modal-header">
+          <div>
+            <span className="eyebrow-mono">MR. KEMREWALA // STUDIO ADMIN</span>
+            <h2>{user ? user.name : "Administrator Sign In"}</h2>
+          </div>
+          <div className="admin-modal-actions">
+            {user && (
+              <button type="button" className="btn-ghost-ring" onClick={signOut}>
+                Sign Out
+              </button>
+            )}
             <button
               type="button"
-              className="admin-access-pill"
-              onClick={() => {
-                setShowAdminLogin((v) => !v);
-                setStatus({ loading: false, message: "", type: "" });
-              }}
+              className="admin-close-btn"
+              onClick={onClose}
+              aria-label="Close Studio Admin"
             >
-              {showAdminLogin ? "← Back to Booking" : "Studio Admin Login"}
+              ✕
             </button>
-          )}
+          </div>
         </div>
 
-        {/* Authenticated Admin / Studio Dashboard */}
-        {user ? (
-          <div className="portal-workspace glass-panel">
-            <div className="portal-toolbar">
-              <div>
-                <span className="eyebrow-mono">STUDIO WORKSPACE // {user.role.toUpperCase()}</span>
-                <h3>{user.name}</h3>
-              </div>
-              <button type="button" className="btn-ghost-ring" onClick={signOut}>
-                Sign out
-              </button>
-            </div>
-
+        {!user ? (
+          <form onSubmit={handleAdminLogin} className="admin-login-form">
+            <p className="admin-login-note">
+              Studio-only access is guarded behind administrator credentials.
+            </p>
+            <input
+              type="email"
+              placeholder="Admin Email"
+              value={adminForm.email}
+              onChange={(e) =>
+                setAdminForm({ ...adminForm, email: e.target.value })
+              }
+              required
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              value={adminForm.password}
+              onChange={(e) =>
+                setAdminForm({ ...adminForm, password: e.target.value })
+              }
+              required
+            />
+            <MagneticButton
+              type="submit"
+              className="btn-primary-gold"
+              disabled={status.loading}
+            >
+              {status.loading ? "Signing in..." : "Admin Sign In →"}
+            </MagneticButton>
+            {status.message && (
+              <p className={`form-feedback ${status.type}`}>{status.message}</p>
+            )}
+          </form>
+        ) : (
+          <div className="portal-workspace">
             <div className="portal-grid">
               <div className="portal-panel">
                 <div className="panel-heading">
@@ -415,215 +370,14 @@ const BusinessPortal = ({ selectedService, selectedPackage }) => {
                 ))}
               </div>
             )}
-          </div>
-        ) : showAdminLogin ? (
-          /* Discreet Admin-Only Authentication (No Public Sign-Up) */
-          <div className="admin-login-card glass-panel">
-            <span className="eyebrow-mono">RESTRICTED // STUDIO ADMIN</span>
-            <h3>Administrator Sign In</h3>
-            <p>
-              Studio-only access is guarded behind administrator credentials.
-            </p>
-            <form onSubmit={handleAdminLogin} className="booking-form-grid">
-              <input
-                type="email"
-                placeholder="Admin Email"
-                value={adminForm.email}
-                onChange={(e) =>
-                  setAdminForm({ ...adminForm, email: e.target.value })
-                }
-                required
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                value={adminForm.password}
-                onChange={(e) =>
-                  setAdminForm({ ...adminForm, password: e.target.value })
-                }
-                required
-              />
-              <MagneticButton
-                type="submit"
-                className="btn-primary-gold"
-                disabled={status.loading}
-              >
-                {status.loading ? "Signing in..." : "Admin Sign In →"}
-              </MagneticButton>
-              {status.message && (
-                <p className={`form-feedback ${status.type}`}>{status.message}</p>
-              )}
-            </form>
-          </div>
-        ) : (
-          /* Public Account-Free Booking Experience */
-          <div className="booking-grid">
-            <div className="booking-form-card glass-panel">
-              {bookingConfirmed ? (
-                <div className="booking-confirmation">
-                  <span className="eyebrow-mono">SHUTTER LOCKED // CONFIRMED</span>
-                  <h3>Thank you, {bookingConfirmed.guestName || "Friend"}.</h3>
-                  <p>
-                    Your booking request for{" "}
-                    <strong>{bookingConfirmed.eventType}</strong> on{" "}
-                    <strong>
-                      {new Date(bookingConfirmed.preferredDate).toLocaleDateString()}
-                    </strong>{" "}
-                    at <strong>{bookingConfirmed.location}</strong> has been
-                    received.
-                  </p>
-                  <MagneticButton
-                    className="btn-primary-gold"
-                    onClick={() => setBookingConfirmed(null)}
-                  >
-                    Book Another Session
-                  </MagneticButton>
-                </div>
-              ) : (
-                <form
-                  onSubmit={handlePublicBookingSubmit}
-                  className="booking-form-grid"
-                >
-                  <div className="form-row-2">
-                    <input
-                      type="text"
-                      placeholder="Your Full Name"
-                      value={bookingForm.name}
-                      onChange={(e) =>
-                        setBookingForm({ ...bookingForm, name: e.target.value })
-                      }
-                      required
-                    />
-                    <input
-                      type="email"
-                      placeholder="Email Address"
-                      value={bookingForm.email}
-                      onChange={(e) =>
-                        setBookingForm({ ...bookingForm, email: e.target.value })
-                      }
-                      required
-                    />
-                  </div>
 
-                  <div className="form-row-2">
-                    <input
-                      type="tel"
-                      placeholder="Phone Number"
-                      value={bookingForm.phone}
-                      onChange={(e) =>
-                        setBookingForm({ ...bookingForm, phone: e.target.value })
-                      }
-                      required
-                    />
-                    <input
-                      type="date"
-                      aria-label="Preferred Shoot Date"
-                      value={bookingForm.preferredDate}
-                      onChange={(e) =>
-                        setBookingForm({
-                          ...bookingForm,
-                          preferredDate: e.target.value,
-                        })
-                      }
-                      required
-                    />
-                  </div>
-
-                  <div className="form-row-2">
-                    <select
-                      aria-label="Select Service"
-                      value={bookingForm.eventType}
-                      onChange={(e) =>
-                        setBookingForm({
-                          ...bookingForm,
-                          eventType: e.target.value,
-                        })
-                      }
-                      required
-                    >
-                      <option value="">Select Photography Service</option>
-                      {studioServices.map((srv) => (
-                        <option key={srv.title} value={srv.title}>
-                          {srv.title}
-                        </option>
-                      ))}
-                    </select>
-
-                    <select
-                      aria-label="Select Package"
-                      value={bookingForm.package || bookingForm.packageLabel}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        const found = packages.find((p) => p._id === val);
-                        setBookingForm({
-                          ...bookingForm,
-                          package: found ? found._id : "",
-                          packageLabel: found ? found.name : val,
-                        });
-                      }}
-                    >
-                      <option value="">Choose Package (Optional)</option>
-                      {packages.map((pkg) => (
-                        <option key={pkg._id} value={pkg._id}>
-                          {pkg.name}
-                          {pkg.price ? ` — ₹${pkg.price.toLocaleString("en-IN")}` : ""}
-                        </option>
-                      ))}
-                      <option value="Signature Wedding">Signature Wedding</option>
-                      <option value="Pre-Wedding Editorial">
-                        Pre-Wedding Editorial
-                      </option>
-                      <option value="Portrait & Commercial">
-                        Portrait &amp; Commercial
-                      </option>
-                    </select>
-                  </div>
-
-                  <input
-                    type="text"
-                    placeholder="Shoot Location / City"
-                    value={bookingForm.location}
-                    onChange={(e) =>
-                      setBookingForm({
-                        ...bookingForm,
-                        location: e.target.value,
-                      })
-                    }
-                    required
-                  />
-
-                  <textarea
-                    rows="4"
-                    placeholder="Tell me about your vision, timeline, or special requests..."
-                    value={bookingForm.details}
-                    onChange={(e) =>
-                      setBookingForm({ ...bookingForm, details: e.target.value })
-                    }
-                  />
-
-                  <MagneticButton
-                    type="submit"
-                    className="btn-primary-gold"
-                    disabled={status.loading}
-                  >
-                    {status.loading ? "Locking Focus..." : "Confirm Booking Request →"}
-                  </MagneticButton>
-
-                  {status.message && (
-                    <p className={`form-feedback ${status.type}`}>
-                      {status.message}
-                    </p>
-                  )}
-                </form>
-              )}
-            </div>
-
-            {/* Right column leaves stage for the 3D DSLR camera focusing */}
-            <div className="booking-camera-space" aria-hidden="true" />
+            {status.message && (
+              <p className={`form-feedback ${status.type}`}>{status.message}</p>
+            )}
           </div>
         )}
       </div>
-    </section>
+    </div>
   );
 };
 

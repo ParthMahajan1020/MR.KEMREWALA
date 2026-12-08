@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
-import gsap from "gsap";
 import { SECTIONS, useExperience } from "../../context/experienceStore";
 import MagneticButton from "../ui/MagneticButton";
 import logo from "./logo.png";
 import "./Navbar.css";
 
 const Navbar = () => {
-  const { activeSection, cameraRigRef, triggerShutter } = useExperience();
+  const { activeSection } = useExperience();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isExploded, setIsExploded] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -23,17 +21,6 @@ const Navbar = () => {
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
-  };
-
-  const toggleExplodeView = () => {
-    const next = !isExploded;
-    setIsExploded(next);
-    triggerShutter();
-    gsap.to(cameraRigRef.current, {
-      explode: next ? 1 : 0,
-      duration: 1.1,
-      ease: "power3.inOut",
-    });
   };
 
   const activeMeta =
@@ -65,19 +52,11 @@ const Navbar = () => {
 
         <div className="nav-actions">
           <MagneticButton
-            className={`nav-explode-btn ${isExploded ? "is-active" : ""}`}
-            onClick={toggleExplodeView}
-            title="Inspect 3D camera mechanical components"
-          >
-            {isExploded ? "REASSEMBLE 3D" : "EXPLODE 3D"}
-          </MagneticButton>
-
-          <MagneticButton
             className="nav-book-btn"
-            onClick={() => scrollToSection("booking")}
+            onClick={() => scrollToSection("contact")}
             triggerCameraShutter
           >
-            BOOK SHOOT ↗
+            LET&apos;S TALK ↗
           </MagneticButton>
 
           <button

@@ -220,12 +220,40 @@
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   color: var(--ink-secondary);
+}
+
+.finale-bottom-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.finale-admin-link {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.finale-admin-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--surface);
 }
 
 @media (max-width: 1024px) {

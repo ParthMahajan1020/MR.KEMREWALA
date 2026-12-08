@@ -210,24 +210,10 @@ export default function ScrollChoreography() {
         rot: [0.16, -1.15, 0.04],
         scale: isMobile ? 0.74 : 0.98,
         zoom: 0.35,
-        aperture: 0.75,
+        aperture: 0.85,
         focus: 2.5,
         onEnter: () => {
           setActiveSection("services");
-          setAutofocusActive(false);
-          setLcdContent((p) => ({ ...p, mode: "off" }));
-        },
-      },
-      {
-        id: "packages",
-        pos: [0, 0.05, isMobile ? 1.0 : 2.1],
-        rot: [0, 0.12, 0],
-        scale: isMobile ? 0.8 : 1.15,
-        zoom: 0.65,
-        aperture: 1,
-        focus: 3.1,
-        onEnter: () => {
-          setActiveSection("packages");
           setAutofocusActive(false);
           setLcdContent((p) => ({ ...p, mode: "off" }));
         },
@@ -238,8 +224,8 @@ export default function ScrollChoreography() {
         rot: [0.04, 3.08, 0],
         scale: isMobile ? 0.78 : 1.08,
         zoom: 0.15,
-        aperture: 0.7,
-        focus: 3.6,
+        aperture: 0.75,
+        focus: 3.4,
         onEnter: () => {
           setActiveSection("testimonials");
           setAutofocusActive(false);
@@ -255,30 +241,17 @@ export default function ScrollChoreography() {
         },
       },
       {
-        id: "booking",
-        pos: isMobile ? [0, 0.58, -0.5] : [1.45, 0.04, 0.75],
-        rot: [0.05, -0.35, 0],
-        scale: isMobile ? 0.76 : 1.02,
-        zoom: 0.45,
-        aperture: 0.85,
-        focus: 4.5,
-        onEnter: () => {
-          setActiveSection("booking");
-          setAutofocusActive(true);
-          setLcdContent((p) => ({ ...p, mode: "off" }));
-        },
-      },
-      {
         id: "contact",
-        pos: isMobile ? [0, 0.5, -1.2] : [-1.2, 0.15, -1.1],
-        rot: [0.1, 0.72, 0],
-        scale: isMobile ? 0.68 : 0.88,
-        zoom: 0.1,
-        aperture: 0.55,
-        focus: 5.0,
+        pos: isMobile ? [0, 0.5, -1.1] : [-1.25, 0.12, -0.95],
+        rot: [0.08, 0.68, 0],
+        scale: isMobile ? 0.7 : 0.92,
+        zoom: 0.12,
+        aperture: 0.6,
+        focus: 4.5,
         onEnter: () => {
           setActiveSection("contact");
           setAutofocusActive(false);
+          setLcdContent((p) => ({ ...p, mode: "off" }));
           triggerFlash();
         },
       },

@@ -11,7 +11,7 @@ import logo from "./logo.png";
 import contactPhoto from "../contact/contact.png";
 import "./Footer.css";
 
-const Footer = () => {
+const Footer = ({ onOpenAdmin }) => {
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -28,7 +28,7 @@ const Footer = () => {
       <div className="finale-inner">
         {/* Top Editorial Brand Statement */}
         <div className="finale-hero-band">
-          <span className="eyebrow-mono">09 // APERTURE CLOSED — FINALE</span>
+          <span className="eyebrow-mono">07 // APERTURE CLOSED — FINALE</span>
 
           <div className="finale-brand-lockup">
             <img src={logo} alt="MR. KEMREWALA" className="finale-logo-badge" />
@@ -45,10 +45,10 @@ const Footer = () => {
           <div className="finale-cta-group">
             <MagneticButton
               className="btn-primary-gold"
-              onClick={() => scrollToSection("booking")}
+              onClick={() => scrollToSection("contact")}
               triggerCameraShutter
             >
-              Book a Shoot →
+              Get in Touch →
             </MagneticButton>
             <MagneticButton
               className="btn-ghost-ring"
@@ -73,7 +73,7 @@ const Footer = () => {
           <div className="finale-col">
             <span className="eyebrow-mono">CHAPTERS</span>
             <ul className="finale-nav-links">
-              {SECTIONS.slice(0, 8).map((sec) => (
+              {SECTIONS.slice(0, 6).map((sec) => (
                 <li key={sec.id}>
                   <a
                     href={`#${sec.id}`}
@@ -150,7 +150,16 @@ const Footer = () => {
           <span>
             © {new Date().getFullYear()} MR. KEMREWALA. All Rights Reserved.
           </span>
-          <span>PUNE, MAHARASHTRA • VISUAL STORYTELLER</span>
+          <div className="finale-bottom-right">
+            <span>PUNE, MAHARASHTRA • VISUAL STORYTELLER</span>
+            <button
+              type="button"
+              className="finale-admin-link"
+              onClick={onOpenAdmin}
+            >
+              Studio Admin
+            </button>
+          </div>
         </div>
       </div>
     </footer>

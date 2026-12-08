@@ -73,26 +73,7 @@
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.nav-explode-btn {
-  background: var(--surface-translucent);
-  border: 1px solid var(--border-strong);
-  color: var(--ink-secondary);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  padding: 9px 15px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.nav-explode-btn:hover,
-.nav-explode-btn.is-active {
-  border-color: var(--accent);
-  color: var(--accent-deep);
-  background: var(--surface);
+  gap: 12px;
 }
 
 .nav-book-btn {
@@ -261,8 +242,7 @@
 }
 
 @media (max-width: 1024px) {
-  .nav-scene-pill,
-  .nav-explode-btn {
+  .nav-scene-pill {
     display: none;
   }
   .fullscreen-menu-inner {

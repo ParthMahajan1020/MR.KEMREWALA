@@ -7,11 +7,9 @@ export const SECTIONS = [
   { id: "about", num: "02", label: "About" },
   { id: "portfolio", num: "03", label: "Portfolio" },
   { id: "services", num: "04", label: "Services" },
-  { id: "packages", num: "05", label: "Packages" },
-  { id: "testimonials", num: "06", label: "Reviews" },
-  { id: "booking", num: "07", label: "Booking" },
-  { id: "contact", num: "08", label: "Contact" },
-  { id: "finale", num: "09", label: "Finale" },
+  { id: "testimonials", num: "05", label: "Reviews" },
+  { id: "contact", num: "06", label: "Contact" },
+  { id: "finale", num: "07", label: "Finale" },
 ];
 
 export function useExperience() {

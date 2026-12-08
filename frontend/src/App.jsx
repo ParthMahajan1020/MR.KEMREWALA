@@ -15,14 +15,13 @@ import Footer from "./components/footer/Footer.jsx";
 import "./App.css";
 
 const Portfolio = lazy(() => import("./components/portfolio/Portfolio.jsx"));
-const Packages = lazy(() => import("./components/packages/Packages.jsx"));
 const BusinessPortal = lazy(() => import("./components/platform/BusinessPortal.jsx"));
 
 function CinematicWebsite() {
   const { introFinished } = useExperience();
   const portfolioRef = useRef(null);
   const [selectedService, setSelectedService] = useState("");
-  const [selectedPackage, setSelectedPackage] = useState(null);
+  const [adminOpen, setAdminOpen] = useState(false);
 
   return (
     <>
@@ -44,20 +43,15 @@ function CinematicWebsite() {
             <Portfolio ref={portfolioRef} />
           </Suspense>
           <Services onSelectService={setSelectedService} />
-          <Suspense fallback={null}>
-            <Packages onSelectPackage={setSelectedPackage} />
-          </Suspense>
           <Reviews />
-          <Suspense fallback={null}>
-            <BusinessPortal
-              selectedService={selectedService}
-              selectedPackage={selectedPackage}
-            />
-          </Suspense>
-          <Contact />
+          <Contact selectedService={selectedService} />
         </main>
-        <Footer />
+        <Footer onOpenAdmin={() => setAdminOpen(true)} />
       </div>
+
+      <Suspense fallback={null}>
+        <BusinessPortal open={adminOpen} onClose={() => setAdminOpen(false)} />
+      </Suspense>
     </>
   );
 }

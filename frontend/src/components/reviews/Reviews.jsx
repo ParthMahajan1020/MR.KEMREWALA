@@ -92,7 +92,7 @@ const Reviews = () => {
         {/* Left column leaves room for the 3D DSLR Rear LCD screen */}
         <div className="reviews-lcd-stage">
           <div className="lcd-stage-note">
-            <span className="eyebrow-mono">06 // REAR LCD TESTIMONIAL FEED</span>
+            <span className="eyebrow-mono">05 // REAR LCD TESTIMONIAL FEED</span>
             <h3>
               Real Stories. <em className="editorial-serif">Real Experiences.</em>
             </h3>

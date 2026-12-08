@@ -15,10 +15,10 @@ const Services = ({ onSelectService }) => {
     triggerShutter();
   };
 
-  const handleBookService = () => {
+  const handleInquireService = () => {
     triggerShutter();
     onSelectService?.(current.title);
-    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -82,9 +82,9 @@ const Services = ({ onSelectService }) => {
                   <p>{current.description}</p>
                   <MagneticButton
                     className="btn-primary-gold"
-                    onClick={handleBookService}
+                    onClick={handleInquireService}
                   >
-                    Book {current.title} →
+                    Inquire About {current.title} →
                   </MagneticButton>
                 </div>
               </motion.div>
